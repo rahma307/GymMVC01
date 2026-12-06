@@ -22,5 +22,26 @@ namespace GymSessionDemo1.Repositories
             return plans;
         }
 
+        public async Task<Plan?> GetByIdAsync(int id , CancellationToken ct=default)
+        {
+            //var plan = await dbcontext.Plans.FindAsync(new object[id],ct);
+            return await dbcontext.Plans.FindAsync([id], ct);
+
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken ct)
+        {
+            try
+            {
+                return await dbcontext.SaveChangesAsync(ct) ;
+            }
+          catch(DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+
+
+        }
     }
 }

@@ -1,13 +1,30 @@
-﻿@using GymSessionDemo1.Entities
-@model ICollection<Plan> 
+﻿@model IEnumerable<PlanViewModels>
 
  
 @{
     ViewData["Title"] = "Plans page";
-
+   
     }
 
-            <!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
+@if (TempData["ErrorMessage"] is not null || TempData["SuccessMessage"] is not null)
+{
+    <!-- ============toaster ===============-->
+    <div class="toasts" role="status" aria-live="polite">
+
+        @if (TempData["SuccessMessage"] is not null)
+        {
+            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+
+        @if (TempData["ErrorMessage"] is not null)
+        {
+            // if ErrorMessage is not null
+
+            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+    </div>
+}
+<!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
     
 
                 <div class="page-head  ">
